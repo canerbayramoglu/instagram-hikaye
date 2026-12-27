@@ -61,7 +61,9 @@ def current_slot(now):
         close_dt = open_dt.replace(hour=ch, minute=cm)
         if close_dt <= open_dt:
             close_dt += timedelta(days=1)
-        if open_dt.weekday() in CONFIG.get("closed_days", []):  # 0=Pazartesi ... 6=Pazar
+        # 0=Pazartesi ... 6=Pazar; open_dates: kapalı güne denk gelse de o tarihe özel açık (YYYY-AA-GG)
+        if (open_dt.weekday() in CONFIG.get("closed_days", [])
+                and open_dt.date().isoformat() not in CONFIG.get("open_dates", [])):
             continue
         if open_dt <= now < close_dt:
             return open_dt + ((now - open_dt) // interval) * interval

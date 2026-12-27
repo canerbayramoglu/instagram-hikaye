@@ -6,6 +6,9 @@
   "closed_days": [
     6
   ],
+  "open_dates": [
+    "2026-12-27"
+  ],
   "graph_version": "v24.0",
   "story_seconds": 15
 }
